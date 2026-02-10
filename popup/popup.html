@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html>
+
 <head>
     <meta charset="UTF-8">
     <title>Screenshot Recorder</title>
@@ -11,6 +12,7 @@
             --text: #f8fafc;
             --card-bg: #1e293b;
         }
+
         body {
             width: 320px;
             padding: 16px;
@@ -19,29 +21,47 @@
             color: var(--text);
             margin: 0;
         }
+
         .container {
             display: flex;
             flex-direction: column;
             gap: 16px;
         }
+
         .header {
             display: flex;
             align-items: center;
             justify-content: space-between;
         }
+
         .status-badge {
             padding: 4px 8px;
             border-radius: 9999px;
             font-size: 12px;
             font-weight: 500;
         }
-        .status-idle { background: #334155; }
-        .status-recording { background: #ef4444; animation: pulse 2s infinite; }
-        
+
+        .status-idle {
+            background: #334155;
+        }
+
+        .status-recording {
+            background: #ef4444;
+            animation: pulse 2s infinite;
+        }
+
         @keyframes pulse {
-            0% { opacity: 1; }
-            50% { opacity: 0.5; }
-            100% { opacity: 1; }
+            0% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.5;
+            }
+
+            100% {
+                opacity: 1;
+            }
         }
 
         button {
@@ -56,11 +76,27 @@
             justify-content: center;
             gap: 8px;
         }
-        .btn-primary { background: var(--primary); color: white; width: 100%; }
-        .btn-primary:hover { background: var(--primary-hover); }
-        .btn-secondary { background: #334155; color: white; flex: 1; }
-        .btn-secondary:hover { background: #475569; }
-        
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            width: 100%;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-hover);
+        }
+
+        .btn-secondary {
+            background: #334155;
+            color: white;
+            flex: 1;
+        }
+
+        .btn-secondary:hover {
+            background: #475569;
+        }
+
         .stats {
             background: var(--card-bg);
             padding: 12px;
@@ -70,15 +106,25 @@
             gap: 8px;
             font-size: 13px;
         }
-        .stat-item span { display: block; color: #94a3b8; font-size: 11px; }
+
+        .stat-item span {
+            display: block;
+            color: #94a3b8;
+            font-size: 11px;
+        }
 
         .actions {
             display: flex;
             gap: 8px;
         }
-        button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
     </style>
 </head>
+
 <body>
     <div class="container">
         <div class="header">
@@ -101,9 +147,11 @@
 
         <div class="actions">
             <button id="zipBtn" class="btn-secondary" disabled>Download ZIP</button>
+            <button id="pdfBtn" class="btn-secondary" disabled>Export PDF</button>
             <button id="videoBtn" class="btn-secondary" disabled>Export Video</button>
         </div>
     </div>
     <script src="popup.js"></script>
 </body>
+
 </html>

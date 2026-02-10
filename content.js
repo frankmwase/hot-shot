@@ -64,3 +64,28 @@ new MutationObserver(() => {
         triggerCapture('navigation');
     }
 }).observe(document, { subtree: true, childList: true });
+// Listen for flash messages
+chrome.runtime.onMessage.addListener((message) => {
+    if (message.type === 'FLASH_SCREEN') {
+        const flash = document.createElement('div');
+        flash.style.position = 'fixed';
+        flash.style.top = '0';
+        flash.style.left = '0';
+        flash.style.width = '100vw';
+        flash.style.height = '100vh';
+        flash.style.backgroundColor = 'white';
+        flash.style.zIndex = '999999';
+        flash.style.pointerEvents = 'none';
+        flash.style.opacity = '0.8';
+        flash.style.transition = 'opacity 0.2s ease-out';
+
+        document.body.appendChild(flash);
+
+        requestAnimationFrame(() => {
+            flash.style.opacity = '0';
+            setTimeout(() => {
+                flash.remove();
+            }, 200);
+        });
+    }
+});

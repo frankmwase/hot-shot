@@ -8,6 +8,7 @@ const statusBadge = document.getElementById('status');
 const countEl = document.getElementById('count');
 const timerEl = document.getElementById('timer');
 const zipBtn = document.getElementById('zipBtn');
+const pdfBtn = document.getElementById('pdfBtn');
 const videoBtn = document.getElementById('videoBtn');
 
 // Initialize state from storage
@@ -24,8 +25,9 @@ function updateUI() {
     statusBadge.textContent = isRecording ? 'RECORDING' : 'IDLE';
     statusBadge.className = `status-badge ${isRecording ? 'status-recording' : 'status-idle'}`;
     countEl.textContent = count;
-    
+
     zipBtn.disabled = count === 0 || isRecording;
+    pdfBtn.disabled = count === 0 || isRecording;
     videoBtn.disabled = count === 0 || isRecording;
 
     if (isRecording && startTime) {
@@ -57,7 +59,7 @@ toggleBtn.addEventListener('click', () => {
         startTime = Date.now();
         count = 0;
     }
-    
+
     chrome.storage.local.set({ isRecording, startTime, count }, () => {
         chrome.runtime.sendMessage({ type: 'TOGGLE_RECORDING', isRecording });
         updateUI();
@@ -66,6 +68,10 @@ toggleBtn.addEventListener('click', () => {
 
 zipBtn.addEventListener('click', () => {
     chrome.runtime.sendMessage({ type: 'EXPORT_ZIP' });
+});
+
+pdfBtn.addEventListener('click', () => {
+    chrome.runtime.sendMessage({ type: 'EXPORT_PDF' });
 });
 
 videoBtn.addEventListener('click', () => {

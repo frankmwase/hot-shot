@@ -26,14 +26,34 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
 // WebNavigation listener for page loads
 chrome.webNavigation.onCompleted.addListener((details) => {
     if (isRecording && details.frameId === 0) {
-        handleCapture(details.tabId, { type: 'CAPTURE_SCREENSHOT', eventType: 'navigation' });
+        handleCapture(details.tabId, {
+            type: 'CAPTURE_SCREENSHOT',
+            eventType: 'navigation',
+            details: {
+                url: details.url,
+                timestamp: Date.now()
+            }
+        });
     }
 });
 
 async function handleCapture(tabId, message) {
     try {
+        const details = message.details || { timestamp: Date.now() };
+
+        // Flash effect
+        if (tabId && tabId !== -1) {
+            chrome.tabs.sendMessage(tabId, { type: 'FLASH_SCREEN' }).catch(() => { });
+        }
+
         const screenshotData = await chrome.tabs.captureVisibleTab(null, { format: 'png' });
-        await storeScreenshot(screenshotData, message.eventType, message.details);
+
+        // Flash after capture to confirm
+        if (tabId && tabId !== -1) {
+            chrome.tabs.sendMessage(tabId, { type: 'FLASH_SCREEN' }).catch(() => { });
+        }
+
+        await storeScreenshot(screenshotData, message.eventType, details);
 
         sessionCount++;
         chrome.storage.local.set({ count: sessionCount });
@@ -45,8 +65,9 @@ async function handleCapture(tabId, message) {
 
 // Export Handling
 chrome.runtime.onMessage.addListener(async (message) => {
-    if (message.type === 'EXPORT_ZIP' || message.type === 'EXPORT_VIDEO') {
-        const type = message.type === 'EXPORT_ZIP' ? 'PROCESS_EXPORT_ZIP' : 'PROCESS_EXPORT_VIDEO';
+    if (message.type === 'EXPORT_ZIP' || message.type === 'EXPORT_VIDEO' || message.type === 'EXPORT_PDF') {
+        const type = message.type === 'EXPORT_ZIP' ? 'PROCESS_EXPORT_ZIP' :
+            message.type === 'EXPORT_VIDEO' ? 'PROCESS_EXPORT_VIDEO' : 'PROCESS_EXPORT_PDF';
         await setupOffscreen();
         // Wait a bit or use a retry to ensure offscreen is ready
         sendMessageToOffscreenWithRetry({ type }, 5);
@@ -92,6 +113,12 @@ chrome.runtime.onMessage.addListener((message) => {
         chrome.downloads.download({
             url: message.dataUrl,
             filename: 'recording.webm',
+            saveAs: true
+        });
+    } else if (message.type === 'DOWNLOAD_PDF') {
+        chrome.downloads.download({
+            url: message.dataUrl,
+            filename: 'session_report.pdf',
             saveAs: true
         });
     }
