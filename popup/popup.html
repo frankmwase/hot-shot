@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Screenshot Recorder</title>
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-hover: #4f46e5;
+            --bg: #0f172a;
+            --text: #f8fafc;
+            --card-bg: #1e293b;
+        }
+        body {
+            width: 320px;
+            padding: 16px;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+        }
+        .container {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .status-badge {
+            padding: 4px 8px;
+            border-radius: 9999px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        .status-idle { background: #334155; }
+        .status-recording { background: #ef4444; animation: pulse 2s infinite; }
+        
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+
+        button {
+            padding: 10px 16px;
+            border-radius: 8px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .btn-primary { background: var(--primary); color: white; width: 100%; }
+        .btn-primary:hover { background: var(--primary-hover); }
+        .btn-secondary { background: #334155; color: white; flex: 1; }
+        .btn-secondary:hover { background: #475569; }
+        
+        .stats {
+            background: var(--card-bg);
+            padding: 12px;
+            border-radius: 8px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            font-size: 13px;
+        }
+        .stat-item span { display: block; color: #94a3b8; font-size: 11px; }
+
+        .actions {
+            display: flex;
+            gap: 8px;
+        }
+        button:disabled { opacity: 0.5; cursor: not-allowed; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h2 style="margin: 0; font-size: 18px;">Recorder</h2>
+            <div id="status" class="status-badge status-idle">IDLE</div>
+        </div>
+
+        <button id="toggleBtn" class="btn-primary">Start Recording</button>
+
+        <div class="stats">
+            <div class="stat-item">
+                <span>Screenshots</span>
+                <b id="count">0</b>
+            </div>
+            <div class="stat-item">
+                <span>Session Time</span>
+                <b id="timer">00:00</b>
+            </div>
+        </div>
+
+        <div class="actions">
+            <button id="zipBtn" class="btn-secondary" disabled>Download ZIP</button>
+            <button id="videoBtn" class="btn-secondary" disabled>Export Video</button>
+        </div>
+    </div>
+    <script src="popup.js"></script>
+</body>
+</html>
